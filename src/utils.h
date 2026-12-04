@@ -1,5 +1,10 @@
+#ifndef SF_UTIL
+#define SF_UTIL
+
 #include <stdlib.h>
 #include <stdio.h>
+#include <stdarg.h>
+#include <string.h>
 
 char* getFile (const char *filename) {
 	// printf("fn: %s\n", filename);		 // print filename
@@ -35,3 +40,5 @@ void* safeRealloc (void* ptr, size_t size, int* errcode) {
 	}
 	return newptr;
 }
+
+#endif

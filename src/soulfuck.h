@@ -1,6 +1,10 @@
+#ifndef SOULFUCK
+#define SOULFUCK
+
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
+#include "utils.h"
 
 typedef struct SfEnvironment SfEnvironment;
 
@@ -105,3 +109,5 @@ void execSf (char* sfCode, SfEnvironment* env) {
 		}
 	}
 }
+
+#endif
