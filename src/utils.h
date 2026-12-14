@@ -26,8 +26,9 @@ char* getFile (const char *filename) {
 
 	size_t bytes = fread(fileContents, 1, fileLength, file);
 	fileContents[bytes] = '\0';
-
+	#ifdef DEBUWUG_MOWODE
 	printf("FC: %s\n", fileContents);
+	#endif
 	fclose(file);
 	return fileContents;
 }
