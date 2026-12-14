@@ -141,6 +141,18 @@ void execSf (char* sfCode, SfEnvironment* env) {
 			case 'X':
 				((FuncPtr)thisval)();
 			break;
+
+			case '@':
+				thisval += (long)env->stored;
+			break;
+
+			case '&':
+				thisval = &(env->stored);
+			break;
+			
+			case '*':
+				thisval = *((ArrayType*)thisval);
+			break;
 		}
 	}
 }
