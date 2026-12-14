@@ -108,6 +108,16 @@ void execSf (char* sfCode, SfEnvironment* env) {
 					env->array[env->pointer] = (ArrayType)errcode;
 				}
 			} break;
+
+			case 'a':
+			case 'A':
+				env->array[env->pointer] = calloc((long)env->array[env->pointer], 1);
+			break;
+
+			case 'f':
+			case 'F':
+				free((void*)(env->array[env->pointer]));
+			break;
 		}
 	}
 }
