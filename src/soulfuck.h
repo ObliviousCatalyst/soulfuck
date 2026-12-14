@@ -147,7 +147,7 @@ void execSf (char* sfCode, SfEnvironment* env) {
 			break;
 
 			case '&':
-				thisval = &(env->stored);
+				*(ArrayType*)thisval = env->stored;
 			break;
 			
 			case '*':
