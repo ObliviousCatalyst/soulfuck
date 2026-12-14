@@ -13,6 +13,8 @@
 
 #define ArrayType void*
 
+typedef ArrayType(*FuncPtr)(void);
+
 typedef struct SfEnvironment SfEnvironment;
 
 struct SfEnvironment {
@@ -128,6 +130,16 @@ void execSf (char* sfCode, SfEnvironment* env) {
 			case 'f':
 			case 'F':
 				free((void*)thisval);
+			break;
+
+			case 'i':
+			case 'I':
+				execSf((void*)thisval, env);
+			break;
+
+			case 'x':
+			case 'X':
+				((FuncPtr)thisval)();
 			break;
 		}
 	}
