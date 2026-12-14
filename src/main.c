@@ -1,3 +1,5 @@
+#define DEBUWUG_MOWODE
+
 #include <stdio.h>
 #include "soulfuck.h"
 #include "utils.h"
