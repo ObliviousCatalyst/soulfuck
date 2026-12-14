@@ -6,6 +6,11 @@
 #include <string.h>
 #include "utils.h"
 
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wpointer-to-int-cast"
+// #pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wint-to-pointer-cast"
+
 #define ArrayType void*
 
 typedef struct SfEnvironment SfEnvironment;
@@ -21,6 +26,10 @@ int setupEnv (SfEnvironment* env) {
 	(*env).pointer = 0;
 	(*env).arrLength = 256;
 	(*env).array = calloc(256, sizeof(ArrayType));
+	if (env->array == NULL) {
+		return 1;
+	}
+	return 0;
 }
 
 void execSf (char* sfCode, SfEnvironment* env) {
@@ -121,5 +130,8 @@ void execSf (char* sfCode, SfEnvironment* env) {
 		}
 	}
 }
+
+#pragma GCC diagnostic pop
+// #pragma GCC diagnostic pop
 
 #endif
