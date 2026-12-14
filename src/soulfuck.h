@@ -153,6 +153,10 @@ void execSf (char* sfCode, SfEnvironment* env) {
 			case '*':
 				thisval = *((ArrayType*)thisval);
 			break;
+
+			case '%':
+				printf("%d", thisval);
+			break;
 		}
 	}
 }
