@@ -6,19 +6,21 @@
 #include <string.h>
 #include "utils.h"
 
+#define ArrayType void*
+
 typedef struct SfEnvironment SfEnvironment;
 
 struct SfEnvironment {
 	unsigned int pointer;
 	unsigned int arrLength;
-	int* array;
-	long stored;
+	ArrayType* array;
+	ArrayType stored;
 };
 
 int setupEnv (SfEnvironment* env) {
 	(*env).pointer = 0;
 	(*env).arrLength = 256;
-	(*env).array = (int*)calloc(256, sizeof(int));
+	(*env).array = calloc(256, sizeof(ArrayType));
 }
 
 void execSf (char* sfCode, SfEnvironment* env) {
@@ -91,19 +93,19 @@ void execSf (char* sfCode, SfEnvironment* env) {
 			case 'e':
 			case 'E': {
 				int errcode = 0;
-				env->array = safeRealloc(env->array, sizeof(int) * (env->arrLength + 256), &errcode);
-				env->array[env->pointer] = errcode;
+				env->array = safeRealloc(env->array, sizeof(ArrayType) * (env->arrLength + 256), &errcode);
+				env->array[env->pointer] = (ArrayType)errcode;
 			} break;
 
 			case 'r':
 			case 'R': {
 				int errcode = 0;
-				env->array = safeRealloc(env->array, sizeof(int) * (env->arrLength - 256), &errcode);
+				env->array = safeRealloc(env->array, sizeof(ArrayType) * (env->arrLength - 256), &errcode);
 				if (env->pointer >= env->arrLength) {
 					env->pointer = env->arrLength - 1;
 				}
 				else {
-					env->array[env->pointer] = errcode;
+					env->array[env->pointer] = (ArrayType)errcode;
 				}
 			} break;
 		}
