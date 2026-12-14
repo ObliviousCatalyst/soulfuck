@@ -33,6 +33,8 @@ int setupEnv (SfEnvironment* env) {
 }
 
 void execSf (char* sfCode, SfEnvironment* env) {
+	#define thisval (env->array[env->pointer])
+	
 	int length = strlen(sfCode);
 	int loopback = -1;
 	for (int pt = 0; pt < length; pt++) {
@@ -53,19 +55,19 @@ void execSf (char* sfCode, SfEnvironment* env) {
 			break;
 
 			case '+':
-				env->array[env->pointer]++;
+				thisval++;
 			break;
 			
 			case '-':
-				env->array[env->pointer]--;
+				thisval--;
 			break;
 
 			case '.':
-				printf("%c", (char)env->array[env->pointer]);
+				printf("%c", (char)thisval);
 			break;
 
 			case ',':
-				scanf("%d", &env->array[env->pointer]);
+				scanf("%d", &thisval);
 			break;
 
 			case '[':
@@ -76,7 +78,7 @@ void execSf (char* sfCode, SfEnvironment* env) {
 				if (loopback == -1) {
 					break;
 				}
-				if (env->array[env->pointer] != 0) {
+				if (thisval != 0) {
 					pt = loopback;
 				}
 			break;
@@ -91,19 +93,19 @@ void execSf (char* sfCode, SfEnvironment* env) {
 
 			case 'c':
 			case 'C':
-				env->stored = env->array[env->pointer];
+				env->stored = thisval;
 			break;
 
 			case 'p':
 			case 'P':
-				env->array[env->pointer] = env->stored;
+				thisval = env->stored;
 			break;
 
 			case 'e':
 			case 'E': {
 				int errcode = 0;
 				env->array = safeRealloc(env->array, sizeof(ArrayType) * (env->arrLength + 256), &errcode);
-				env->array[env->pointer] = (ArrayType)errcode;
+				thisval = (ArrayType)errcode;
 			} break;
 
 			case 'r':
@@ -114,18 +116,18 @@ void execSf (char* sfCode, SfEnvironment* env) {
 					env->pointer = env->arrLength - 1;
 				}
 				else {
-					env->array[env->pointer] = (ArrayType)errcode;
+					thisval = (ArrayType)errcode;
 				}
 			} break;
 
 			case 'a':
 			case 'A':
-				env->array[env->pointer] = calloc((long)env->array[env->pointer], 1);
+				thisval = calloc((long)thisval, 1);
 			break;
 
 			case 'f':
 			case 'F':
-				free((void*)(env->array[env->pointer]));
+				free((void*)thisval);
 			break;
 		}
 	}
